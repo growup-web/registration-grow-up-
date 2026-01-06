@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grow Up - Official Registration</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Grow Up - Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --brand-color: #6366f1;
-            --bg-dark: #0f172a;
+            --brand-purple: #7367ff;
+            --dark-blue: #1e1b4b;
         }
 
         body {
             margin: 0;
             font-family: 'Poppins', sans-serif;
-            background-color: var(--brand-color);
+            background-color: var(--brand-purple);
             background-image: url('https://www.transparenttextures.com/patterns/doodles.png');
             animation: moveBg 50s linear infinite;
             display: flex;
@@ -23,181 +23,168 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            color: #333;
         }
 
         @keyframes moveBg {
-            0% { background-position: 0 0; }
-            100% { background-position: 1000px 1000px; }
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
         }
 
-        /* Company Logo/Header */
-        .brand-header {
+        .header-section {
             text-align: center;
             color: white;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
-        .brand-header h1 { 
-            font-size: 42px; 
-            letter-spacing: 2px; 
-            margin: 0; 
+
+        .header-section h1 {
+            font-size: 45px;
+            font-weight: 700;
+            margin: 0;
             text-transform: uppercase;
+            letter-spacing: -1px;
         }
-        .brand-header p { opacity: 0.9; margin: 5px 0; }
 
-        /* Main Form Card */
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 25px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        .header-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin: 5px 0;
+        }
+
+        .form-card {
+            background: #ffffff;
+            padding: 45px 35px;
+            border-radius: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
             width: 90%;
-            max-width: 420px;
-            border: 1px solid rgba(255,255,255,0.3);
+            max-width: 400px;
         }
 
-        h2 { text-align: center; margin-bottom: 25px; font-weight: 600; color: #1e293b; }
+        h2 {
+            font-size: 24px;
+            color: var(--dark-blue);
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
 
-        .input-box { position: relative; margin-bottom: 20px; }
-        
-        input, select {
+        .input-field {
             width: 100%;
-            padding: 14px 15px;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 15px;
-            background: white;
-            outline: none;
-            transition: all 0.3s ease;
+            padding: 16px;
+            margin-bottom: 15px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 15px;
+            font-size: 16px;
             box-sizing: border-box;
+            outline: none;
+            background: #f8fafc;
+            transition: 0.2s;
         }
 
-        input:focus { border-color: var(--brand-color); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+        .input-field:focus {
+            border-color: var(--brand-purple);
+            background: white;
+        }
 
         button {
             width: 100%;
-            padding: 15px;
-            background: var(--brand-color);
+            padding: 16px;
+            background: var(--brand-purple);
             color: white;
             border: none;
-            border-radius: 12px;
-            font-size: 16px;
+            border-radius: 15px;
+            font-size: 18px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 8px 20px rgba(115, 103, 255, 0.3);
         }
 
-        button:hover { transform: translateY(-2px); background: #4f46e5; }
+        button:active {
+            transform: scale(0.98);
+        }
 
-        /* Footer */
-        .footer {
-            margin-top: 30px;
+        .footer-text {
+            margin-top: 35px;
             text-align: center;
             color: white;
-            font-size: 13px;
+            font-size: 14px;
+            opacity: 0.8;
             line-height: 1.6;
         }
-
-        #loader { font-size: 12px; color: var(--brand-color); text-align: center; margin-bottom: 10px; font-weight: 600;}
     </style>
 </head>
 <body>
 
-    <div class="brand-header">
+    <div class="header-section">
         <h1>GROW UP</h1>
-        <p><i class="fas fa-check-circle"></i> Join Our Company</p>
+        <p>Join Our Company</p>
     </div>
 
-    <div class="container">
+    <div class="form-card">
         <h2>Register Now</h2>
-        <div id="loader"></div>
-        <form id="mainForm">
-            <div class="input-box">
-                <input type="text" id="name" placeholder="Full Name" required onblur="detectDetails()">
-            </div>
-            <div class="input-box">
-                <select id="gender" required>
-                    <option value="">Select Gender</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                </select>
-            </div>
-            <div class="input-box">
-                <input type="text" id="state" placeholder="State (Auto-detecting...)" required>
-            </div>
-            <div class="input-box">
-                <input type="tel" id="phone" placeholder="Phone Number" required>
-            </div>
+        <form id="regForm">
+            <input type="text" id="name" class="input-field" placeholder="Full Name" required onblur="autoFill()">
+            
+            <select id="gender" class="input-field" required>
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <input type="text" id="state" class="input-field" placeholder="State" required>
+            
+            <input type="tel" id="phone" class="input-field" placeholder="Phone Number" required>
+
             <button type="submit" id="submitBtn">Submit Details</button>
         </form>
     </div>
 
-    <div class="footer">
-        <b>GROW UP – Government Registered Entity</b><br>
-        © 2026 All Rights Reserved. Privacy Policy | Terms of Service
+    <div class="footer-text">
+        <strong>GROW UP – Government Registered Entity</strong><br>
+        All Rights Reserved © 2026
     </div>
 
     <script>
-        // 1. Auto State & Gender Detection
-        async function detectDetails() {
-            const name = document.getElementById('name').value.split(' ')[0];
-            const genderField = document.getElementById('gender');
-            const stateField = document.getElementById('state');
-            const loader = document.getElementById('loader');
+        // Auto State Fetch on Load
+        window.onload = async () => {
+            try {
+                const res = await fetch('https://ipapi.co/json/');
+                const data = await res.json();
+                if(data.region) document.getElementById('state').value = data.region;
+            } catch(e) {}
+        };
 
-            // State Detection via IP
-            if(!stateField.value) {
-                try {
-                    const ipRes = await fetch('https://ipapi.co/json/');
-                    const ipData = await ipRes.json();
-                    if(ipData.region) stateField.value = ipData.region;
-                } catch(e) { stateField.placeholder = "Enter your state"; }
-            }
-
-            // Gender Detection
-            if (name.length > 2) {
-                loader.innerText = "Processing smart detection...";
-                try {
-                    const res = await fetch(`https://api.genderize.io?name=${name}`);
-                    const data = await res.json();
-                    if (data.gender) genderField.value = data.gender;
-                } catch (e) {}
-                setTimeout(() => { loader.innerText = ""; }, 1500);
-            }
-        }
-
-        // 2. Telegram Integration
-        const botToken = "8305096264:AAEy3VAaFTcfjYuG1arG5kqRO1jl173qLv4";
-        const chatId = "8415600127";
-
-        document.getElementById('mainForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-
-            const data = {
-                name: document.getElementById('name').value,
-                gender: document.getElementById('gender').value,
-                state: document.getElementById('state').value,
-                phone: document.getElementById('phone').value
-            };
-
-            const text = `🏢 *New Grow Up Registration*%0A%0A👤 *Name:* ${data.name}%0A👫 *Gender:* ${data.gender}%0A📍 *State:* ${data.state}%0A📞 *Phone:* ${data.phone}`;
+        // Auto Gender Fetch on Blur (No Loader)
+        async function autoFill() {
+            const firstName = document.getElementById('name').value.split(' ')[0];
+            if (firstName.length < 3) return;
 
             try {
-                await fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${text}&parse_mode=Markdown`);
-                alert("Congratulations! Your registration with Grow Up is successful.");
-                document.getElementById('mainForm').reset();
+                const res = await fetch(`https://api.genderize.io?name=${firstName}`);
+                const data = await res.json();
+                if (data.gender) document.getElementById('gender').value = data.gender;
+            } catch (e) {}
+        }
+
+        // Telegram Send
+        const token = "8305096264:AAEy3VAaFTcfjYuG1arG5kqRO1jl173qLv4";
+        const cid = "8415600127";
+
+        document.getElementById('regForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Sending...";
+
+            const msg = `🏢 *New Lead Grow Up*%0A👤 Name: ${document.getElementById('name').value}%0A👫 Gender: ${document.getElementById('gender').value}%0A📍 State: ${document.getElementById('state').value}%0A📞 Phone: ${document.getElementById('phone').value}`;
+
+            try {
+                await fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${cid}&text=${msg}&parse_mode=Markdown`);
+                alert("Registration Successful!");
+                document.getElementById('regForm').reset();
             } catch (err) {
-                alert("System Error. Try again.");
+                alert("Error sending data.");
             }
             btn.innerText = "Submit Details";
         });
-
-        // Run state detection on load
-        window.onload = detectDetails;
     </script>
 </body>
 </html>
