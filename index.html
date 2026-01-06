@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Registration</title>
+    <style>
+        /* Moving Doodle Background */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #6c63ff;
+            /* Yahan ek transparent doodle pattern use kiya hai */
+            background-image: url('https://www.transparenttextures.com/patterns/doodles.png');
+            animation: moveBackground 30s linear infinite;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes moveBackground {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 380px;
+            backdrop-filter: blur(5px);
+        }
+
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #6c63ff; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover { background: #5a52e0; }
+
+        #status { font-size: 12px; color: #666; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <h2>Join Us</h2>
+    <form id="regForm">
+        <input type="text" id="name" placeholder="Full Name" required onblur="autoDetectGender()">
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+      
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        
+        <button type="submit" id="submitBtn">Submit Details</button>
+        <p id="status"></p>
+    </form>
+</div>
+
+<script>
+    // 1. Auto Gender Detection
+    async function autoDetectGender() {
+        const name = document.getElementById('name').value.split(' ')[0];
+        const genderSelect = document.getElementById('gender');
+        const status = document.getElementById('status');
+
+        if (name.length < 3) return;
+
+        try {
+            const res = await fetch(`https://api.genderize.io?name=${name}`);
+            const data = await res.json();
+            if (data.gender) {
+                genderSelect.value = data.gender;
+                status.innerText = "Gender auto-detected!";
+                setTimeout(() => { status.innerText = ""; }, 2000);
+            }
+        } catch (e) { console.log("Gender API Error"); }
+    }
+
+    // 2. Telegram Integration
+    const botToken = "8305096264:AAEy3VAaFTcfjYuG1arG5kqRO1jl173qLv4";
+    const chatId = "8415600127";
+
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.innerText = "Sending...";
+
+        const name = document.getElementById('name').value;
+        const gender = document.getElementById('gender').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+
+        const message = `🚀 *New Registration* 👤 *Name:* ${name} 👫 *Gender:* ${gender} 📞 *Phone:* ${phone}`;
+
+        const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${message}&parse_mode=Markdown`;
+
+        try {
+            await fetch(url);
+            alert("Registration Successful! Check your Telegram.");
+            document.getElementById('regForm').reset();
+        } catch (error) {
+            alert("Error sending message.");
+        } finally {
+            submitBtn.innerText = "Submit Details";
+        }
+    });
+</script>
+
+</body>
+</html>
