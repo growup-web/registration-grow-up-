@@ -3,136 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Registration</title>
+    <title>Grow Up - Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
     <style>
-        /* Moving Doodle Background */
+        :root {
+            --primary-purple: #7367ff;
+            --wa-green: #25D366;
+        }
+
         body {
             margin: 0;
-            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: #f4f7f6;
+            /* Animated Doodles Background */
+            background-image: url('https://www.transparenttextures.com/patterns/doodles.png');
+            animation: moveBg 50s linear infinite;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #6c63ff;
-            /* Yahan ek transparent doodle pattern use kiya hai */
-            background-image: url('https://www.transparenttextures.com/patterns/doodles.png');
-            animation: moveBackground 30s linear infinite;
-            font-family: 'Poppins', sans-serif;
+            height: 100vh;
         }
 
-        @keyframes moveBackground {
+        @keyframes moveBg {
             from { background-position: 0 0; }
             to { background-position: 1000px 1000px; }
         }
 
-        .form-card {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 40px;
+        /* Initial Registration Box (Screenshot 2 style) */
+        .main-card {
+            background: white;
+            padding: 40px 20px;
             border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            width: 380px;
-            backdrop-filter: blur(5px);
-        }
-
-        h2 { text-align: center; color: #333; margin-bottom: 20px; }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 2px solid #eee;
-            border-radius: 10px;
-            outline: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            border: 2px solid #e0f2f1;
+            cursor: pointer;
             transition: 0.3s;
         }
 
-        input:focus { border-color: #6c63ff; }
+        .main-card:hover { transform: translateY(-5px); }
+
+        .wa-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .wa-icon {
+            font-size: 50px;
+            color: var(--wa-green);
+        }
+
+        .reg-text h1 { color: #2c3e50; margin: 0; font-size: 24px; }
+        .reg-text p { color: #7f8c8d; margin: 5px 0 0; font-weight: 600; }
+
+        /* Popup Overlay */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(115, 103, 255, 0.9); /* Purple Overlay */
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Form Card (Screenshot 1 style) */
+        .form-card {
+            background: white;
+            width: 85%;
+            max-width: 380px;
+            padding: 40px 30px;
+            border-radius: 35px;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 24px; color: #ccc; cursor: pointer;
+        }
+
+        .form-card h2 { font-size: 28px; margin-bottom: 30px; color: #333; }
+
+        input, select {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 15px;
+            border: 1px solid #f0f0f0;
+            border-radius: 15px;
+            background: #f9f9f9;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
 
         button {
             width: 100%;
-            padding: 12px;
-            background: #6c63ff;
+            padding: 16px;
+            background: var(--primary-purple);
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 15px;
+            box-shadow: 0 8px 20px rgba(115, 103, 255, 0.3);
         }
 
-        button:hover { background: #5a52e0; }
-
-        #status { font-size: 12px; color: #666; text-align: center; }
+        #loader { font-size: 12px; color: var(--primary-purple); margin-bottom: 10px; height: 15px; }
     </style>
 </head>
 <body>
 
-<div class="form-card">
-    <h2>Join Us</h2>
-    <form id="regForm">
-        <input type="text" id="name" placeholder="Full Name" required onblur="autoDetectGender()">
-        <select id="gender" required>
-            <option value="">Select Gender</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="other">Other</option>
-        </select>
-      
-        <input type="tel" id="phone" placeholder="Phone Number" required>
-        
-        <button type="submit" id="submitBtn">Submit Details</button>
-        <p id="status"></p>
-    </form>
-</div>
+    <div class="main-card" onclick="openForm()">
+        <div class="reg-text"><h1>Register Now</h1></div>
+        <div class="wa-wrapper">
+            <i class="fab fa-whatsapp wa-icon"></i>
+            <div class="reg-text"><p>Join Our WhatsApp Hub</p></div>
+        </div>
+    </div>
 
-<script>
-    // 1. Auto Gender Detection
-    async function autoDetectGender() {
-        const name = document.getElementById('name').value.split(' ')[0];
-        const genderSelect = document.getElementById('gender');
-        const status = document.getElementById('status');
+    <div class="overlay" id="formOverlay">
+        <div class="form-card">
+            <span class="close-btn" onclick="closeForm()">&times;</span>
+            <h2>Join Us</h2>
+            <div id="loader"></div>
+            <form id="regForm">
+                <input type="text" id="name" placeholder="Full Name" required onblur="checkGender()">
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+                <button type="submit" id="submitBtn">Submit Details</button>
+            </form>
+        </div>
+    </div>
 
-        if (name.length < 3) return;
+    <script>
+        function openForm() { document.getElementById('formOverlay').style.display = 'flex'; }
+        function closeForm() { document.getElementById('formOverlay').style.display = 'none'; }
 
-        try {
-            const res = await fetch(`https://api.genderize.io?name=${name}`);
-            const data = await res.json();
-            if (data.gender) {
-                genderSelect.value = data.gender;
-                status.innerText = "Gender auto-detected!";
-                setTimeout(() => { status.innerText = ""; }, 2000);
-            }
-        } catch (e) { console.log("Gender API Error"); }
-    }
-
-    // 2. Telegram Integration
-    const botToken = "8305096264:AAEy3VAaFTcfjYuG1arG5kqRO1jl173qLv4";
-    const chatId = "8415600127";
-
-    document.getElementById('regForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const submitBtn = document.getElementById('submitBtn');
-        submitBtn.innerText = "Sending...";
-
-        const name = document.getElementById('name').value;
-        const gender = document.getElementById('gender').value;
-        const email = document.getElementById('email').value;
-        const phone = document.getElementById('phone').value;
-
-        const message = `🚀 *New Registration* 👤 *Name:* ${name} 👫 *Gender:* ${gender} 📞 *Phone:* ${phone}`;
-
-        const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${message}&parse_mode=Markdown`;
-
-        try {
-            await fetch(url);
-            alert("Registration Successful! Check your Telegram.");
-            document.getElementById('regForm').reset();
-        } catch (error) {
-            alert("Error sending message.");
-        } finally {
-            submitBtn.innerText = "Submit Details";
+        // Auto Gender Logic
+        async function checkGender() {
+            const firstName = document.getElementById('name').value.split(' ')[0];
+            if (firstName.length < 3) return;
+            
+            document.getElementById('loader').innerText = "Magic happening...";
+            try {
+                const res = await fetch(`https://api.genderize.io?name=${firstName}`);
+                const data = await res.json();
+                if (data.gender) {
+                    document.getElementById('gender').value = data.gender;
+                    document.getElementById('loader').innerText = "Gender detected! ✨";
+                }
+            } catch (e) { document.getElementById('loader').innerText = ""; }
         }
-    });
-</script>
 
+        // Telegram Logic
+        const token = "8305096264:AAEy3VAaFTcfjYuG1arG5kqRO1jl173qLv4";
+        const cid = "8415600127";
+
+        document.getElementById('regForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Saving...";
+
+            const text = `🌟 *New Registration*%0A👤 Name: ${document.getElementById('name').value}%0A👫 Gender: ${document.getElementById('gender').value}%0A📞 Phone: ${document.getElementById('phone').value}`;
+
+            try {
+                await fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${cid}&text=${text}&parse_mode=Markdown`);
+                alert("Welcome! Details shared.");
+                closeForm();
+                document.getElementById('regForm').reset();
+            } catch (err) { alert("Error connecting to server."); }
+            btn.innerText = "Submit Details";
+        });
+    </script>
 </body>
 </html>
